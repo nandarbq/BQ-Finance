@@ -168,7 +168,7 @@ function CropSheet({ src, onClose, onConfirm }: CropSheetProps) {
             value={scale}
             onChange={(e) => handleZoom(parseFloat(e.target.value))}
             aria-label="Perbesar foto profil"
-            className="flex-1"
+            className="flex-1 bqfinance-range"
           />
           <ZoomIn size={15} color="var(--text-muted)" />
         </div>

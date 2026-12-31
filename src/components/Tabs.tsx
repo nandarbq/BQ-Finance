@@ -654,23 +654,36 @@ function TabTransaksi({
         ))}
       </div>
       <div className="rounded-2xl p-3 mb-4" style={{ background: "var(--bg-surface)" }}>
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5" style={{ color: "var(--blue)" }}>
-            <Calendar size={14} />
-            <span style={{ fontSize: 11.5, fontWeight: 600 }}>Periode transaksi</span>
-          </div>
-          <select
-            value={period}
-            onChange={(e) => setPeriod(e.target.value as "all" | "month" | "lastMonth" | "custom")}
-            aria-label="Pilih periode transaksi"
-            className="outline-none rounded-lg px-2 py-1"
-            style={{ background: "var(--bg-selected)", color: "var(--text-primary)", fontSize: 11.5 }}
-          >
-            <option value="all">Semua waktu</option>
-            <option value="month">Bulan ini</option>
-            <option value="lastMonth">Bulan lalu</option>
-            <option value="custom">Pilih rentang</option>
-          </select>
+        <div className="flex items-center gap-1.5 mb-2.5" style={{ color: "var(--blue)" }}>
+          <Calendar size={14} />
+          <span style={{ fontSize: 11.5, fontWeight: 600 }}>Periode</span>
+        </div>
+        <div className="flex flex-wrap gap-1.5">
+          {([
+            { id: "all", label: "Semua waktu" },
+            { id: "month", label: "Bulan ini" },
+            { id: "lastMonth", label: "Bulan lalu" },
+            { id: "custom", label: "Rentang" },
+          ] as const).map((p) => (
+            <button
+              key={p.id}
+              type="button"
+              aria-pressed={period === p.id}
+              onClick={() => {
+                setPeriod(p.id);
+                if (p.id === "custom") setRangeSheetOpen(true);
+              }}
+              className="px-3 py-1.5 rounded-full transition-colors"
+              style={{
+                background: period === p.id ? "var(--blue)" : "var(--bg-muted)",
+                color: period === p.id ? "var(--bg-app)" : "var(--text-muted)",
+                fontSize: 11.5,
+                fontWeight: 600,
+              }}
+            >
+              {p.label}
+            </button>
+          ))}
         </div>
         {period === "custom" && (
           <>
