@@ -1243,6 +1243,7 @@ export default function BqFinanceApp({ session }: BqFinanceAppProps) {
                   onEdit={openQuickEdit}
                   onDetail={openTxDetail}
                   categories={displayCategories}
+                  setActiveTab={setActiveTab}
                 />
               )}
               {activeTab === "grafik" && <TabGrafik modeTx={modeTx} />}

@@ -453,6 +453,7 @@ interface TabTransaksiProps {
   onDetail: (tx: Transaction) => void;
   categories: Category[];
   family: FamilyState | null;
+  setActiveTab: Dispatch<SetStateAction<TabId>>;
 }
 
 function TabTransaksi({
@@ -465,6 +466,7 @@ function TabTransaksi({
   onDetail,
   categories,
   family,
+  setActiveTab,
 }: TabTransaksiProps) {
   const [filter, setFilter] = useState<"all" | "in" | "out">("all");
   const [period, setPeriod] = useState<"all" | "month" | "lastMonth" | "custom">("month");
@@ -592,6 +594,34 @@ function TabTransaksi({
 
   return (
     <div className="px-4 pt-1 pb-4">
+      {mode === "keluarga" && !family && (
+        <div
+          className="flex items-center justify-between gap-2 rounded-2xl px-4 py-3 mb-4"
+          style={{ background: "var(--bg-surface)", border: "1px solid var(--border)" }}
+        >
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div
+              className="flex items-center justify-center flex-shrink-0"
+              style={{ width: 32, height: 32, borderRadius: 10, background: "rgba(0,171,107,0.14)" }}
+            >
+              <Users size={15} color="var(--blue)" />
+            </div>
+            <div className="min-w-0">
+              <p style={{ color: "var(--text-primary)", fontSize: 12, fontWeight: 600 }}>Keluarga belum aktif</p>
+              <p style={{ color: "var(--text-muted)", fontSize: 10.5 }}>
+                Buat atau gabung keluarga dulu untuk mencatat transaksi.
+              </p>
+            </div>
+          </div>
+          <button
+            onClick={() => setActiveTab("pengaturan")}
+            className="px-3 py-1.5 rounded-full flex-shrink-0"
+            style={{ background: "var(--blue)", color: "var(--bg-app)", fontSize: 10.5, fontWeight: 700 }}
+          >
+            Atur
+          </button>
+        </div>
+      )}
       <div className="relative mb-3">
         <Search
           size={14}
