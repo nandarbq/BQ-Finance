@@ -86,7 +86,7 @@ export const MEMBER_COLORS: string[] = [
   "var(--member-slate)",
 ];
 
-export interface CategoryMeta extends Omit<Category, "icon"> {
+interface CategoryMeta extends Omit<Category, "icon"> {
   icon: LucideIcon;
 }
 

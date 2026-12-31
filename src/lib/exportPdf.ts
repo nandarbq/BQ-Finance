@@ -430,7 +430,7 @@ type SaveFilePickerWindow = Window & {
   }>;
 };
 
-export type SavePdfResult = {
+type SavePdfResult = {
   /** "saved": sudah tertulis ke disk; "started": unduhan dimulai; "cancelled": dibatalkan. */
   status: "saved" | "started" | "cancelled";
   /** Object URL PDF — dipakai tombol "Buka file"; wajib di-revoke saat sudah tidak dipakai. */

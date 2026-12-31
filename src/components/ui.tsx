@@ -189,4 +189,4 @@ function LoadingSkeleton() {
   );
 }
 
-export { Avatar, EmptyState, ProfileAvatar, SkeletonBlock, LoadingSkeleton, FamilyGroupIcon };
+export { Avatar, EmptyState, ProfileAvatar, LoadingSkeleton, FamilyGroupIcon };

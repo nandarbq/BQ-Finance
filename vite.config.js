@@ -2,7 +2,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
 
-export function stripConsoleInProd() {
+function stripConsoleInProd() {
   return {
     name: "strip-console-in-prod",
     apply: "build",

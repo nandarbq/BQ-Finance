@@ -42,7 +42,7 @@ export function sortChronological(list: Transaction[]): Transaction[] {
   });
 }
 
-export interface CategoryRecapRow {
+interface CategoryRecapRow {
   category: string;
   label: string;
   total: number;
@@ -86,7 +86,7 @@ export function groupByCategory(
   return rows.sort((a, b) => b.total - a.total || b.count - a.count);
 }
 
-export interface MemberRecapRow {
+interface MemberRecapRow {
   memberId: string | null;
   name: string;
   income: number;

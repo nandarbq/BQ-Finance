@@ -436,7 +436,7 @@ function TxDetailSheet({ tx, members, family, onClose, onEdit, onDelete, categor
   );
 }
 
-export type CalendarValue = string | { start: string; end: string };
+type CalendarValue = string | { start: string; end: string };
 
 interface CalendarSheetProps {
   mode?: "single" | "range";
