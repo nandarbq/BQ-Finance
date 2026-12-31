@@ -1,7 +1,8 @@
 import { useState, useEffect, useRef } from "react";
-import type { ChangeEvent, PointerEvent as ReactPointerEvent } from "react";
+import type { PointerEvent as ReactPointerEvent } from "react";
 import { X, Pencil, Plus, MoreHorizontal, Trash2, Check, Calendar, GripVertical } from "lucide-react";
 import { todayISO, formatDateShort, memberLabelName } from "../lib/appUtils";
+import { useCurrencyAmountInput } from "../lib/currencyInput";
 import { ICON_MAP, CATEGORY_COLORS } from "../lib/categoryMeta";
 import type { Category, CategoryDraft, Member, Mode, Transaction, TransactionDraft, TxType } from "../lib/types";
 import { Avatar, FamilyGroupIcon } from "./ui";
@@ -42,7 +43,13 @@ function QuickAddSheet({
   editingTx,
 }: QuickAddSheetProps) {
   const [type, setType] = useState<TxType>(editingTx ? editingTx.type : "out");
-  const [amountStr, setAmountStr] = useState(editingTx ? String(editingTx.amount) : "");
+  const {
+    digits: amountStr,
+    formatted: amountFormatted,
+    amount,
+    setDigits: setAmountStr,
+    onChange: handleAmountChange,
+  } = useCurrencyAmountInput(editingTx ? String(editingTx.amount) : "");
   const [category, setCategory] = useState<string | null>(editingTx ? editingTx.category : null);
   const [memberId, setMemberId] = useState<string | null>(editingTx?.memberId || (members[0] ? members[0].id : null));
   const [note, setNote] = useState(editingTx ? editingTx.note || "" : "");
@@ -52,7 +59,6 @@ function QuickAddSheet({
   const [form, setForm] = useState<CategoryForm | null>(null);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [showCalendar, setShowCalendar] = useState(false);
-  const amount = parseInt(amountStr || "0", 10);
   const cats = categories.filter((c) => c.type === type);
   const prevTypeRef = useRef(type);
 
@@ -218,10 +224,7 @@ function QuickAddSheet({
   const canSave = amount > 0 && category && !saving;
 
   function addChip(v: number) {
-    setAmountStr((prev) => String((parseInt(prev || "0", 10) || 0) + v));
-  }
-  function handleAmountChange(e: ChangeEvent<HTMLInputElement>) {
-    setAmountStr(e.target.value.replace(/[^0-9]/g, ""));
+    setAmountStr(String((parseInt(amountStr || "0", 10) || 0) + v));
   }
 
   function handleSave() {
@@ -313,7 +316,7 @@ function QuickAddSheet({
             </span>
             <input
               inputMode="numeric"
-              value={amountStr ? Number(amountStr).toLocaleString("id-ID") : ""}
+              value={amountFormatted}
               onChange={handleAmountChange}
               placeholder="0"
               autoFocus

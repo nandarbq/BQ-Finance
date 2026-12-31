@@ -38,6 +38,7 @@ import { toast } from "./Toast";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip as RTooltip, BarChart, Bar, XAxis, YAxis } from "recharts";
 import { exportTransactionPdf, savePdfDownload } from "../lib/exportPdf";
 import { formatRupiah } from "../lib/format";
+import { useCurrencyAmountInput } from "../lib/currencyInput";
 import {
   monthKeyFor,
   monthLabel,
@@ -1233,7 +1234,12 @@ function TabPengaturan({
   const [editName, setEditName] = useState(displayName);
   const [showAddBudget, setShowAddBudget] = useState(false);
   const [budgetCat, setBudgetCat] = useState<string | null>(null);
-  const [budgetAmount, setBudgetAmount] = useState("");
+  const {
+    formatted: budgetAmountFormatted,
+    amount: budgetAmountValue,
+    setDigits: setBudgetAmount,
+    onChange: handleBudgetAmountChange,
+  } = useCurrencyAmountInput();
   const [editingBudget, setEditingBudget] = useState<Budget | null>(null);
   const [confirmBudgetId, setConfirmBudgetId] = useState<string | null>(null);
   const [confirmMemberId, setConfirmMemberId] = useState<string | null>(null);
@@ -1718,8 +1724,8 @@ function TabPengaturan({
               <span style={{ color: "var(--text-muted)", fontSize: 12.5, fontWeight: 600 }}>Rp</span>
               <input
                 inputMode="numeric"
-                value={budgetAmount ? Number(budgetAmount).toLocaleString("id-ID") : ""}
-                onChange={(e) => setBudgetAmount(e.target.value.replace(/[^0-9]/g, ""))}
+                value={budgetAmountFormatted}
+                onChange={handleBudgetAmountChange}
                 placeholder="0"
                 className="w-full outline-none bg-transparent"
                 style={{ color: "var(--text-primary)", fontSize: 12.5, border: "none" }}
@@ -1739,8 +1745,8 @@ function TabPengaturan({
               </button>
               <button
                 onClick={() => {
-                  if (budgetCat && parseInt(budgetAmount, 10) > 0) {
-                    onSaveBudget(budgetCat, parseInt(budgetAmount, 10));
+                  if (budgetCat && budgetAmountValue > 0) {
+                    onSaveBudget(budgetCat, budgetAmountValue);
                     setBudgetCat(null);
                     setBudgetAmount("");
                     setShowAddBudget(false);
@@ -1805,8 +1811,8 @@ function TabPengaturan({
                       <span style={{ color: "var(--text-muted)", fontSize: 12.5, fontWeight: 600 }}>Rp</span>
                       <input
                         inputMode="numeric"
-                        value={budgetAmount ? Number(budgetAmount).toLocaleString("id-ID") : ""}
-                        onChange={(e) => setBudgetAmount(e.target.value.replace(/[^0-9]/g, ""))}
+                        value={budgetAmountFormatted}
+                        onChange={handleBudgetAmountChange}
                         placeholder="0"
                         className="w-full outline-none bg-transparent"
                         style={{ color: "var(--text-primary)", fontSize: 12.5, border: "none" }}
@@ -1826,8 +1832,8 @@ function TabPengaturan({
                       </button>
                       <button
                         onClick={() => {
-                          if (parseInt(budgetAmount, 10) > 0) {
-                            onSaveBudget(b.category, parseInt(budgetAmount, 10));
+                          if (budgetAmountValue > 0) {
+                            onSaveBudget(b.category, budgetAmountValue);
                             setEditingBudget(null);
                             setBudgetCat(null);
                             setBudgetAmount("");
